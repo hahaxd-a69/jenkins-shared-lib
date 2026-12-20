@@ -4,14 +4,15 @@ def call(Map cfg) {
     withSonarQubeEnv(cfg.server ?: 'sonarqube') {
         sh """
           docker run --rm -u 0 \
+            --volumes-from jenkins \
             -e SONAR_HOST_URL="\$SONAR_HOST_URL" \
             -e SONAR_TOKEN="\$SONAR_AUTH_TOKEN" \
-            -v "\$WORKSPACE":/usr/src \
             sonarsource/sonar-scanner-cli \
+            -Dsonar.projectBaseDir="\$WORKSPACE" \
             -Dsonar.projectKey=${key} \
             -Dsonar.projectName=${key} \
             -Dsonar.sources=. \
-            -Dsonar.exclusions=**/node_modules/**,dc-report/**,trivy-report/**
+            -Dsonar.exclusions=**/node_modules/**,dc-report/**,trivy-report/**,trivy/**
         """
     }
 }
