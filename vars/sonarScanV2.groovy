@@ -9,6 +9,7 @@ def call(Map cfg) {
             -e SONAR_TOKEN="\$SONAR_AUTH_TOKEN" \
             sonarsource/sonar-scanner-cli \
             -Dsonar.projectBaseDir="\$WORKSPACE" \
+            -Dsonar.working.directory="\$WORKSPACE/.scannerwork" \
             -Dsonar.projectKey=${key} \
             -Dsonar.projectName=${key} \
             -Dsonar.sources=. \
